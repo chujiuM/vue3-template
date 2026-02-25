@@ -64,7 +64,7 @@
   const route = useRoute();
   const currentRoute = computed(() => route.path);
 
-  const handleMenuSelect = (_key: string) => {
+  const handleMenuSelect = (_info: any) => {
     // Menu select logic if needed
   };
 </script>
