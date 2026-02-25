@@ -3,7 +3,12 @@
     <a-layout>
       <a-layout-header>
         <div class="logo" />
-        <a-menu mode="horizontal" :theme="'dark'" :selected-keys="[currentRoute]" @select="handleMenuSelect">
+        <a-menu
+          mode="horizontal"
+          :theme="'dark'"
+          :selected-keys="[currentRoute]"
+          @select="handleMenuSelect"
+        >
           <a-menu-item key="/">
             <router-link to="/">Home</router-link>
           </a-menu-item>
@@ -19,27 +24,27 @@
             <a-list>
               <a-list-item>
                 <a-tag color="blue">Vue 3</a-tag>
-                <span style="margin-left: 8px;">Composition API</span>
+                <span style="margin-left: 8px">Composition API</span>
               </a-list-item>
               <a-list-item>
                 <a-tag color="green">TypeScript</a-tag>
-                <span style="margin-left: 8px;">Static typing</span>
+                <span style="margin-left: 8px">Static typing</span>
               </a-list-item>
               <a-list-item>
                 <a-tag color="orange">Vite</a-tag>
-                <span style="margin-left: 8px;">Fast build tool</span>
+                <span style="margin-left: 8px">Fast build tool</span>
               </a-list-item>
               <a-list-item>
                 <a-tag color="purple">Pinia</a-tag>
-                <span style="margin-left: 8px;">State management</span>
+                <span style="margin-left: 8px">State management</span>
               </a-list-item>
               <a-list-item>
                 <a-tag color="red">Vue Router</a-tag>
-                <span style="margin-left: 8px;">Client-side routing</span>
+                <span style="margin-left: 8px">Client-side routing</span>
               </a-list-item>
               <a-list-item>
                 <a-tag color="cyan">Ant Design Vue</a-tag>
-                <span style="margin-left: 8px;">UI component library</span>
+                <span style="margin-left: 8px">UI component library</span>
               </a-list-item>
             </a-list>
           </a-card>
@@ -53,37 +58,37 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+  import { computed } from 'vue';
+  import { useRoute } from 'vue-router';
 
-const route = useRoute()
-const currentRoute = computed(() => route.path)
+  const route = useRoute();
+  const currentRoute = computed(() => route.path);
 
-const handleMenuSelect = (_key: string) => {
-  // Menu select logic if needed
-}
+  const handleMenuSelect = (_key: string) => {
+    // Menu select logic if needed
+  };
 </script>
 
 <style scoped>
-.about {
-  min-height: 100vh;
-}
+  .about {
+    min-height: 100vh;
+  }
 
-.logo {
-  float: left;
-  width: 120px;
-  height: 31px;
-  margin: 16px 24px 16px 0;
-  background: rgba(255, 255, 255, 0.3);
-}
+  .logo {
+    float: left;
+    width: 120px;
+    height: 31px;
+    margin: 16px 24px 16px 0;
+    background: rgb(255 255 255 / 30%);
+  }
 
-.site-layout-content {
-  min-height: 280px;
-  padding: 24px;
-  background: #fff;
-}
+  .site-layout-content {
+    min-height: 280px;
+    padding: 24px;
+    background: #fff;
+  }
 
-:deep(.ant-layout-footer) {
-  text-align: center;
-}
+  :deep(.ant-layout-footer) {
+    text-align: center;
+  }
 </style>
