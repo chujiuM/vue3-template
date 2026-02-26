@@ -17,14 +17,14 @@ export default defineConfig(({ mode }) => {
       vue(),
       VueDevTools(),
       visualizer({
-        open: true,
+        open: false,
         filename: 'dist/stats.html',
         gzipSize: true,
         brotliSize: true,
       }),
       AutoImport({
         imports: ['vue', 'vue-router', 'pinia'],
-        dts: 'src/auto-imports.d.ts',
+        dts: 'auto-imports.d.ts',
         eslintrc: {
           enabled: true,
         },
@@ -32,10 +32,10 @@ export default defineConfig(({ mode }) => {
       Components({
         resolvers: [
           AntDesignVueResolver({
-            importStyle: 'less',
+            importStyle: false, // 不自动导入样式，因为已经在 main.ts 中全局导入
           }),
         ],
-        dts: 'src/components.d.ts',
+        dts: 'components.d.ts',
       }),
     ],
     resolve: {
