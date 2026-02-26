@@ -40,6 +40,10 @@ export default {
       customSyntax: 'postcss-scss',
     },
     {
+      files: ['**/*.less'],
+      customSyntax: 'postcss-less',
+    },
+    {
       files: ['**/*.vue'],
       customSyntax: 'postcss-html',
     },
