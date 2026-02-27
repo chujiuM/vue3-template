@@ -5,13 +5,12 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: () => import('../views/HomeView.vue'),
+      redirect: '/ai',
     },
     {
-      path: '/about',
-      name: 'about',
-      component: () => import('../views/AboutView.vue'),
+      path: '/ai',
+      name: 'ai',
+      component: () => import('../views/ai/index.vue'),
     },
   ],
 });

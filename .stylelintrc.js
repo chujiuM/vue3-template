@@ -33,6 +33,7 @@ export default {
         ],
       },
     ],
+    'no-empty-source': null,
   },
   overrides: [
     {

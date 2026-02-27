@@ -12,7 +12,7 @@
   // App.vue is the root component that renders the current route
   const watemarkContent = ref('xxx');
   setTimeout(() => {
-    watemarkContent.value = 'yyy';
+    watemarkContent.value = '';
   }, 1000);
 </script>
 
