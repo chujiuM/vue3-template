@@ -12,6 +12,11 @@ const router = createRouter({
       name: 'ai',
       component: () => import('../views/ai/index.vue'),
     },
+    {
+      path: '/antdx',
+      name: 'antdx',
+      component: () => import('../views/ai/antdx.vue'),
+    },
   ],
 });
 

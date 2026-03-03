@@ -6,6 +6,7 @@ import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import { resolve } from 'path'; // import basicSsl from '@vitejs/plugin-basic-ssl';
+import { AntDesignXVueResolver } from 'ant-design-x-vue/resolver';
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -28,12 +29,15 @@ export default defineConfig(({ mode }) => {
         eslintrc: {
           enabled: true,
         },
+        vueTemplate: true, // 支持在 Vue 模板中自动导入
       }),
       Components({
         resolvers: [
           AntDesignVueResolver({
             importStyle: false, // 不自动导入样式，因为已经在 main.ts 中全局导入
+            resolveIcons: true, // 自动导入图标
           }),
+          AntDesignXVueResolver(),
         ],
         dts: 'components.d.ts',
       }),
