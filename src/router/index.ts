@@ -10,12 +10,24 @@ const router = createRouter({
     {
       path: '/ai',
       name: 'ai',
-      component: () => import('../views/ai/index.vue'),
+      component: () => import('@/views/ai/index.vue'),
     },
     {
       path: '/antdx',
       name: 'antdx',
-      component: () => import('../views/ai/antdx.vue'),
+      component: () => import('@/views/antdx/index.vue'),
+      children: [
+        {
+          path: '/antdx/bubble',
+          name: 'bubble',
+          component: () => import('@/views/antdx/bubble.vue'),
+        },
+      ],
+    },
+    {
+      path: '/agent',
+      name: 'agent',
+      component: () => import('@/views/agent/index.vue'),
     },
   ],
 });

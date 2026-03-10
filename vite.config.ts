@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import VueDevTools from 'vite-plugin-vue-devtools';
+// import VueDevTools from 'vite-plugin-vue-devtools';
 import { visualizer } from 'rollup-plugin-visualizer';
 import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       vue(),
-      VueDevTools(),
+      // VueDevTools(),
       visualizer({
         open: false,
         filename: 'dist/stats.html',
@@ -68,6 +68,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      sourcemap: true,
       proxy: {
         // 配置代理规则
         '/hr-agent-api': {

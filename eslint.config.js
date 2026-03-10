@@ -1,23 +1,24 @@
+import typescriptParser from '@typescript-eslint/parser';
+import typescriptPlugin from '@typescript-eslint/eslint-plugin';
+
 export default [
   {
-    ignores: [
-      'node_modules',
-      'dist',
-      'dist-ssr',
-      '*.local',
-      '**/*.vue',
-      '**/*.d.ts',
-    ],
+    ignores: ['node_modules', 'dist', 'dist-ssr', '*.local'],
   },
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: ['**/*.ts', '**/*.tsx'],
     languageOptions: {
-      ecmaVersion: 2020,
-      sourceType: 'module',
+      parser: typescriptParser,
+      parserOptions: {
+        ecmaVersion: 2021,
+        sourceType: 'module',
+      },
+    },
+    plugins: {
+      '@typescript-eslint': typescriptPlugin,
     },
     rules: {
-      'no-console': 'warn',
-      'no-debugger': 'warn',
+      ...typescriptPlugin.configs.recommended.rules,
     },
   },
 ];
