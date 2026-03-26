@@ -29,6 +29,11 @@ const router = createRouter({
       name: 'agent',
       component: () => import('@/views/agent/index.vue'),
     },
+    {
+      path: '/ts',
+      name: 'ts',
+      component: () => import('@/views/ts/index.vue'),
+    },
   ],
 });
 
