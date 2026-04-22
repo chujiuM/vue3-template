@@ -1,20 +1,27 @@
 import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import VueDevTools from 'vite-plugin-vue-devtools';
+import qiankun from 'vite-plugin-qiankun';
 import { visualizer } from 'rollup-plugin-visualizer';
 import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import { resolve } from 'path'; // import basicSsl from '@vitejs/plugin-basic-ssl';
 
+/** 与主应用 registerMicroApps 中的 name 保持一致 */
+const QIANKUN_APP_NAME = 'vue app';
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // 加载环境变量
   const env = loadEnv(mode, process.cwd(), '');
+  const base = env.VITE_PUBLIC_PATH;
 
   return {
+    base,
     plugins: [
       vue(),
+      qiankun(QIANKUN_APP_NAME, { useDevMode: true }),
       VueDevTools(),
       visualizer({
         open: false,
